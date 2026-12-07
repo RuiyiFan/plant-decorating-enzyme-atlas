@@ -1,13 +1,14 @@
 {
  "name": "Plant Decorating Enzyme Atlas",
- "version": "v1.0",
- "records": 1546,
+ "version": "v1.1",
+ "records": 1545,
  "tier_counts": {
   "legacy": 1080,
   "A": 260,
-  "B": 206
+  "B": 205
  },
  "license": "CC BY 4.0",
  "endpoint": "records.json",
- "note": "Static bulk endpoint; filter client-side by family/substrate/position/tier/pmid."
+ "note": "Static bulk endpoint; filter client-side by family/substrate/position/tier/pmid.",
+ "generated": "2026-12-04"
 }
