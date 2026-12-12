@@ -93,7 +93,7 @@
     </svg>
     <div class="stats">
       <div class="stat"><b>465</b><span>graded reactions</span></div>
-      <div class="stat"><b>60.2%</b><span>records with evidence</span></div>
+      <div class="stat"><b>57%</b><span>records with E1–E3 wired</span></div>
       <div class="stat"><b>92</b><span>papers (graded)</span></div>
       <div class="stat"><b>152</b><span>proteins (graded)</span></div>
     </div>
@@ -139,7 +139,7 @@
     <a class="card" href="browse_v3.html">
       <div class="ico" style="background:#FFF7ED"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
       <h3>Product identification (E3)</h3>
-      <p>How the product was identified — 194 confirmed (NMR / authentic standard) · 212 partial · 57 negative (465 graded records).</p>
+      <p>How the product was identified — 174 confirmed (NMR / authentic standard) · 232 partial · 57 negative (465 graded records).</p>
       <span class="num">confirmed vs partial</span>
     </a>
     <a class="card" href="browse_v3.html">
@@ -158,7 +158,7 @@
 </section>
 
 <footer>
-  <div><b>Plant Decorating Enzyme Atlas</b> · v1.1 (2026-12-04)<br>Graded = records with E1/E2/E3 plus a verbatim source anchor; not an accuracy or evidence-confirmation rate.<br><a href="api/records.json">Bulk JSON API</a> · <a href="https://github.com/ruiyifan/plant-decorating-enzyme-atlas">Code &amp; maintenance plan</a></div>
+  <div><b>Plant Decorating Enzyme Atlas</b> · v1.2 (2026-12-10)<br>Graded = records with E1/E2/E3 plus a verbatim source anchor; not an accuracy or evidence-confirmation rate.<br><a href="api/records.json">Bulk JSON API</a> · <a href="https://github.com/ruiyifan/plant-decorating-enzyme-atlas">Code &amp; maintenance plan</a></div>
   <div>Data: annotated from full-text literature · UniProtKB · PubMed</div>
 </footer>
 
@@ -169,5 +169,13 @@ function goSearch(){
 }
 document.getElementById('q').addEventListener('keydown', e=>{ if(e.key==='Enter') goSearch(); });
 </script>
+<footer style="margin-top:40px;padding:18px 40px;border-top:1px solid var(--border);font-size:.76rem;color:#6B7280">
+  <b>Version v1.2</b> · released 10 December 2026 · data SHA-256 (first 16) <code>2dc690bc68147585</code> ·
+  licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+  archived at figshare <a href="https://doi.org/10.6084/m9.figshare.35091544">10.6084/m9.figshare.35091544</a><br>
+  Every reaction carries a stable identifier (<code>PEA-R-000001</code> … <code>PEA-R-001545</code>); cite a single record with
+  <code>?record=PEA-R-001257</code>. Updates: this page is rebuilt from <code>atlas_v1.2_full.tsv</code>; the release history is
+  in <code>CHANGES_v1.2_20261210.md</code>.
+</footer>
 </body>
 </html>

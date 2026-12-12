@@ -1,14 +1,42 @@
 {
  "name": "Plant Decorating Enzyme Atlas",
- "version": "v1.1",
+ "version": "v1.2",
+ "generated": "2026-12-10",
+ "license": "CC BY 4.0",
  "records": 1545,
+ "graded": 465,
  "tier_counts": {
-  "legacy": 1080,
+  "uncurated": 1080,
   "A": 260,
   "B": 205
  },
- "license": "CC BY 4.0",
+ "stats": {
+  "total_records": 1545,
+  "curated_records": 465,
+  "coverage_pct": 30.1,
+  "wired_records": 888,
+  "wired_pct": 57.5,
+  "papers": 92,
+  "proteins": 152,
+  "uncurated": 1080,
+  "e1": {
+   "recombinant_Ecoli": 424,
+   "recombinant_yeast": 32,
+   "recombinant_plant": 7,
+   "not_reported": 2
+  },
+  "e2": {
+   "explicit": 282,
+   "not_located": 183
+  },
+  "e3": {
+   "supported": 174,
+   "partial": 232,
+   "negative": 57,
+   "pending": 2
+  }
+ },
+ "data_sha256_16": "2dc690bc68147585",
  "endpoint": "records.json",
- "note": "Static bulk endpoint; filter client-side by family/substrate/position/tier/pmid.",
- "generated": "2026-12-04"
+ "note": "Static bulk endpoint. Filter client-side by family/state/position/tier/pmid. Every record carries a stable record_id (PEA-R-#####) usable as a citable handle."
 }

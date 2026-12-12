@@ -124,8 +124,8 @@ let DATA = null;
 const state = {fam:new Set(), ev:new Set(), e1:new Set(), e3:new Set(), e4:new Set(), q:""};
 
 const E1_LABEL = {'recombinant_Ecoli':'Recombinant — E. coli','recombinant_yeast':'Recombinant — yeast','recombinant_plant':'Recombinant — plant','recombinant_insect':'Recombinant — insect cells','purified_native':'Native (purified)','native_and_recombinant':'Native + recombinant'};
-const E3_LABEL = {'explicit_current':'Explicit & applicable','not_located':'Not located','scope_pending':'Reference pending'};
-const E4_LABEL = {'supported':'Confirmed (NMR / standard)','partial':'Partial (MS only)','negative_supported':'Negative (no conversion detected)','':'Pending'};
+const E2_LABEL = {'explicit_current':'Explicit & applicable','not_located':'Not located','scope_pending':'Reference pending'};
+const E3P_LABEL = {'supported':'Confirmed (NMR / standard)','partial':'Partial (MS only)','negative_supported':'Negative (no conversion detected)','':'Pending'};
 const EV_CLASS = {'Uncurated':'b-unc','Supported':'b-sup','Partial':'b-part','Control not located':'b-ctl'};
 
 function evLabel(r){
@@ -146,7 +146,7 @@ fetch('data_web.json').then(r=>r.json()).then(d=>{
     <div class="stat"><b>${s.proteins}</b><span>proteins (curated)</span></div>
     <div class="stat"><b>${s.uncurated}</b><span>uncurated</span></div>`;
   document.getElementById('meta').innerHTML = `Version <code>${d.version}</code> · data SHA <code>${d.sha}</code> · <code>${s.total_records}</code> reaction records across <code>UGT / OMT / BAHD / CYP71 clan</code>`;
-  document.getElementById('boundary').innerHTML = '<b>Scope &amp; boundaries:</b> '+(d.boundary_note||'')+'<br><b>Status labels</b>: <span class="badge b-sup">Supported</span> E4 confirmed (NMR/standard) · <span class="badge b-part">Partial</span> E4 MS-only · <span class="badge b-ctl">Control not located</span> E3 not located in searched scope · <span class="badge b-unc">Uncurated</span> no E1/E3/E4 yet · <span class="badge b-legacy">Legacy</span> historical Validated/Candidate (does NOT override current E1/E3/E4)<br><b>Note:</b> the % shown is <b>curation coverage</b> (records with E1/E3/E4 wired), <i>not</i> accuracy or evidence-confirmation rate; a <code>source_line</code> records where a claim was located during curation, not proof that the line supports the reaction.';
+  document.getElementById('boundary').innerHTML = '<b>Scope &amp; boundaries:</b> '+(d.boundary_note||'')+'<br><b>Status labels</b>: <span class="badge b-sup">Supported</span> E3 confirmed (NMR/standard) · <span class="badge b-part">Partial</span> E3 MS-only · <span class="badge b-ctl">Control not located</span> E3 not located in searched scope · <span class="badge b-unc">Uncurated</span> no E1–E3 yet · <span class="badge b-legacy">Legacy</span> historical Validated/Candidate (does NOT override current E1–E3)<br><b>Note:</b> the % shown is <b>curation coverage</b> (records with E1–E3 wired), <i>not</i> accuracy or evidence-confirmation rate; a <code>source_line</code> records where a claim was located during curation, not proof that the line supports the reaction.';
 
   buildChips('famChips', Object.keys(d.family_summary||{}), state.fam);
   buildChips('evChips', ['Supported','Partial','Control not located','Uncurated'], state.ev);
@@ -179,7 +179,7 @@ function currentView(){
     if(state.e1.size && !(r.enzyme_preparation_route && state.e1.has(r.enzyme_preparation_route))) return false;
     if(state.e3.size && !(r.control_reporting_status && state.e3.has(r.control_reporting_status))) return false;
     if(state.e4.size && !(r.direct_conversion_support && state.e4.has(r.direct_conversion_support))) return false;
-    if(q){ const hay=(r.reaction+' '+r.accession+' '+r.pmid+' '+r.substrate+' '+(r.donor||'')).toLowerCase(); if(!hay.includes(q)) return false; }
+    if(q){ const hay=(r.reaction+' '+r.accession+' '+r.pmid+' '+r.substrate+' '+(r.donor||'')+' '+(r.record_id||'')+' '+(r.quote||'')).toLowerCase(); if(!hay.includes(q)) return false; }
     return true;
   });
 }
@@ -189,20 +189,20 @@ function apply(){
   document.getElementById('count').textContent = `Showing ${rows.length} of ${DATA.stats.total_records} reactions`;
   const tb = document.getElementById('tbody');
   tb.innerHTML='';
-  rows.slice(0,500).forEach((r,i)=>{
+  rows.slice(0,5000).forEach((r,i)=>{
     const ev = evLabel(r);
     const cls = EV_CLASS[ev]||'b-unc';
     const legacy = r.status==='Validated'?'<span class="badge b-legacy" title="historical label; does not override current E1/E3/E4">legacy Validated</span>':'';
     const tr = document.createElement('tr');
     tr.className='clickable';
     const tierBadge = r.tier?`<span style="display:inline-block;padding:0 4px;border-radius:4px;background:#EEF2FF;color:#3730A3;font-size:.66rem;font-weight:600;margin-right:5px" title="Tier ${r.tier}">${r.tier}</span>`:'';
-    tr.innerHTML = `<td><span class="badge ${cls}">${ev}</span></td><td>${esc(r.family)}</td><td class="acc">${esc(r.accession)}</td><td>${tierBadge}${esc(r.reaction||'')}</td><td class="note" style="font-size:.72rem">${esc(r.enzyme_preparation_route?'Recomb. '+(r.enzyme_preparation_route.split('_').slice(1).join(' ')):'—')}</td><td class="note" style="font-size:.72rem">${esc(E3_LABEL[r.control_reporting_status]||'—')}</td><td class="note" style="font-size:.72rem">${esc(E4_LABEL[r.direct_conversion_support]||'—')}</td><td><a class="mono" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" onclick="event.stopPropagation()">${r.pmid}</a></td>`;
+    tr.innerHTML = `<td><span class="badge ${cls}">${ev}</span></td><td>${esc(r.family)}</td><td class="acc">${esc(r.accession)}</td><td>${tierBadge}${esc(r.reaction||'')}</td><td class="note" style="font-size:.72rem">${esc(r.enzyme_preparation_route?'Recomb. '+(r.enzyme_preparation_route.split('_').slice(1).join(' ')):'—')}</td><td class="note" style="font-size:.72rem">${esc(r.is_curated?(E2_LABEL[r.control_reporting_status]||'—'):'—')}</td><td class="note" style="font-size:.72rem">${esc(r.is_curated?(E3P_LABEL[r.direct_conversion_support]||'—'):'—')}</td><td><a class="mono" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" onclick="event.stopPropagation()">${r.pmid}</a></td>`;
     tr.onclick = ()=>openDetail(r);
     tb.appendChild(tr);
   });
-  if(rows.length>500){
+  if(rows.length>5000){
     const trNote = document.createElement('tr');
-    trNote.innerHTML = `<td colspan="8" style="color:var(--sec);text-align:center">…showing first 500 of ${rows.length}; refine filter to narrow.</td>`;
+    trNote.innerHTML = `<td colspan="8" style="color:var(--sec);text-align:center">…showing first ${Math.min(5000,rows.length)} of ${rows.length}; refine filter to narrow.</td>`;
     tb.appendChild(trNote);
   }
   // export
@@ -243,8 +243,8 @@ function openDetail(r){
     ${r.tier?`<div class="fieldrow"><div class="k">Tier / outcome</div><div class="v"><b>${r.tier}</b>${r.outcome?' · '+esc(r.outcome):''}${r.id_type?' · id: '+esc(r.id_type):''}</div></div>`:''}
     ${r.quote?`<div class="fieldrow"><div class="k">Source anchor</div><div class="v">${esc(r.figure||'')}${r.text_offset!=null?' · offset '+r.text_offset:''}<br><span style="font-size:.75rem;color:var(--sec)">“${esc(r.quote)}”</span></div></div>`:''}
     <div class="fieldrow"><div class="k">E1 · construct / host</div><div class="v">${E1_LABEL[r.enzyme_preparation_route]||'<i>Uncurated</i>'}</div></div>
-    <div class="fieldrow"><div class="k">E3 · negative control</div><div class="v">${E3_LABEL[r.control_reporting_status]||'<i>Uncurated</i>'}</div></div>
-    <div class="fieldrow"><div class="k">E4 · product identification</div><div class="v">${E4_LABEL[r.direct_conversion_support]||'<i>Uncurated</i>'}</div></div>
+    <div class="fieldrow"><div class="k">E2 · negative control</div><div class="v">${E2_LABEL[r.control_reporting_status]||'<i>Uncurated</i>'}</div></div>
+    <div class="fieldrow"><div class="k">E3 · product identification</div><div class="v">${E3P_LABEL[r.direct_conversion_support]||'<i>Uncurated</i>'}</div></div>
     <div class="fieldrow"><div class="k">Substrate / position / donor</div><div class="v">${esc(r.substrate||'—')} ${r.position?'· '+esc(r.position):''} ${r.donor?'· '+esc(r.donor):''}</div></div>
     <div class="fieldrow"><div class="k">Legacy status</div><div class="v"><span class="badge b-legacy">${esc(r.status)}</span> <span style="font-size:.72rem;color:var(--sec)">(historical label — does NOT override current E1/E3/E4)</span></div></div>
     <div class="fieldrow"><div class="k">Confirmed conditions</div><div class="v"><i>none verified yet — role-separated curation (storage / activity assay / production / analysis) pending</i></div></div>
@@ -257,6 +257,13 @@ function openDetail(r){
 document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') document.getElementById('modal').classList.remove('open'); });
 document.getElementById('q').addEventListener('input', e=>{ state.q = e.target.value; apply(); });
 document.getElementById('navDownload').addEventListener('click', e=>{ e.preventDefault(); document.getElementById('dlJson').click(); });
+</script>
+<script id="__permalink_init">
+(function(){var rec=new URLSearchParams(location.search).get('record'); if(!rec) return;
+ var t=setInterval(function(){ if(typeof DATA!=='undefined'&&DATA&&typeof apply==='function'){
+   var qi=document.getElementById('q'); if(qi) qi.value=rec; state.q=rec; apply();
+   var rows=[].slice.call(document.querySelectorAll('#tbody tr'));
+   if(rows.length===1) rows[0].click(); clearInterval(t);}},150);})();
 </script>
 </body>
 </html>
